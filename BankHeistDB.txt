@@ -1,0 +1,38 @@
+MySQL shell
+\sql
+\connect root@localhost
+\use BankHeistDB
+
+
+CREATE DATABASE BankHeistDB;
+CREATE TABLE User(
+	username VARCHAR(50), 
+	avatar VARCHAR(10), 
+	password VARCHAR(50), 
+	lastLevelCompleted INT,
+	PRIMARY KEY(username));
+CREATE TABLE LevelPerformance(
+	performanceID INT,
+	username VARCHAR(50),
+	levelNum INT,
+	attempts INT,
+	timeTaken FLOAT,
+	completed BOOL,
+	PRIMARY KEY(performanceID),
+	FOREIGN KEY(username) REFERENCES User(username));
+CREATE TABLE Scores(
+	scoreID INT,
+	username VARCHAR(50),
+	bestTotalTime FLOAT,
+	coins INT,
+	PRIMARY KEY(scoreID),
+	FOREIGN KEY(username) REFERENCES User(username));
+CREATE TABLE Multiplayer(
+	sessionID INT,
+	player1ID VARCHAR(50), #username
+	player2ID VARCHAR(50), #username
+	status VARCHAR(50),
+	PRIMARY KEY(sessionID),
+	FOREIGN KEY(player1ID) REFERENCES User(username),
+	FOREIGN KEY(player2ID) REFERENCES User(username));
+	
